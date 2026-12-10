@@ -1,4 +1,4 @@
-# pm-agents
+# product-management-pack
 
 Claude Code skills and subagents for product management, starting with **PRDs and specs**.
 Each PRD works for two readers: **stakeholders** read the PRD, and **coding agents** build from its **Build Brief**.
