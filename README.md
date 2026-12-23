@@ -20,7 +20,7 @@ The skills run the agents for you. You can also call an agent directly, e.g. *"u
 
 ## Setup
 1. **Notion connector:** in claude.ai, go to Settings → Connectors and make sure Notion is connected. The agents use it to read and write the **Product Management** page and its two databases (**PRDs**, **User Stories**). The IDs are in `CLAUDE.md`.
-2. **Open this repo in Claude Code.** In the web or mobile app, start a session with this repo selected. On a laptop, clone it and run `claude` in the folder. The skills and agents load automatically from `.claude/`.
+2. **Open this repo in Claude Code.** In the web or mobile app, start a session with this repo selected. On a laptop, clone it and run `claude` in the folder. The skills and agents load automatically from `.claude/` when the session starts in this repo. If you add the repo to a session that's already running, the skills load but the agents may not. The skills then run the same agent instructions through a general-purpose agent.
 3. Type `/prd`.
 
 Using the Claude Code CLI with your own Notion MCP server works too. The agents don't hard-code tool names.
@@ -32,7 +32,7 @@ Using the Claude Code CLI with your own Notion MCP server works too. The agents 
 /prd-split <link>    once approved  →  User Stories in Notion + prds/…/tasks.md
 ```
 Hand-off prompt for a coding agent:
-> Read `prds/<slug>/prd.md` (section 12, Build Brief) and `prds/<slug>/tasks.md`. Build task 1 only, with tests for its acceptance criteria. Stop and ask about anything under "Ask before you assume".
+> Read `prds/<yyyy-mm>-<slug>/prd.md` (section 12, Build Brief) and `prds/<yyyy-mm>-<slug>/tasks.md`. Build task 1 only, with tests for its acceptance criteria. Stop and ask about anything under "Ask before you assume".
 
 ## Customize
 - **Templates:** edit `templates/prd-template.md`, `templates/build-brief-template.md` and `templates/review-rubric.md`. The agents read them every run.

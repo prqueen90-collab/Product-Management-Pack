@@ -10,7 +10,7 @@ One paragraph: what the product is, who uses this feature, and the problem it so
 **Out of scope:** list what NOT to build, even if it seems related.
 
 ### Acceptance criteria
-Write each requirement as Given/When/Then, with concrete values.
+Write each requirement as Given/When/Then, with concrete values. If several criteria share a setup, define it once here, with every setting it depends on.
 
 **R1: <short name>**
 - Given <starting state>, when <action>, then <observable result>.
@@ -44,7 +44,7 @@ Write each requirement as Given/When/Then, with concrete values.
 - [ ] README or docs updated where behavior changed.
 
 ### Ask before you assume
-Stop and ask the PM before deciding any of these:
+Build items marked `(suggested)` as written, unless they're on this list. Stop and ask the PM before deciding any of these. Where a safe fallback exists, it's given: build the fallback and flag it.
 - …
 
 ### Suggested build order
