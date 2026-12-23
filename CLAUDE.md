@@ -13,8 +13,9 @@ This repo holds Claude Code skills and subagents that help Rosa (a Senior Digita
 | `/prd-interview` | Discovery interview only; outputs a discovery brief |
 | `/prd-review <Notion URL or path>` | Scores a PRD against the rubric and applies the fixes Rosa picks |
 | `/prd-split <Notion URL or path>` | Breaks an approved PRD into user stories (Notion) and ordered build tasks (`tasks.md`) |
+| `/status-update [notes, Notion URL or path]` | Turns rough notes into a stakeholder status update; drafts only, never sends |
 
-Subagents (in `.claude/agents/`): `spec-from-notes`, `prd-writer`, `prd-reviewer`, `story-splitter`. The skills call them; Rosa can also call them by name.
+Subagents (in `.claude/agents/`): `spec-from-notes`, `prd-writer`, `prd-reviewer`, `story-splitter`, `status-writer`. The skills call them; Rosa can also call them by name.
 
 ## Where things live
 
@@ -24,7 +25,8 @@ Subagents (in `.claude/agents/`): `spec-from-notes`, `prd-writer`, `prd-reviewer
 | PRDs database (data source) | `collection://4324f46e-7e73-81c0-9add-000b143bfa82` |
 | User Stories database (data source) | `collection://4324f46e-7e73-8167-9a3d-000b20686446` |
 | Markdown copies | `prds/<yyyy-mm>-<slug>/prd.md` and `tasks.md` |
-| Templates | `templates/prd-template.md`, `templates/build-brief-template.md`, `templates/review-rubric.md` |
+| Status updates | Chat only by default; `updates/<yyyy-mm-dd>-<slug>.local.md` (ignored by git) if the PM asks to save one |
+| Templates | `templates/prd-template.md`, `templates/build-brief-template.md`, `templates/review-rubric.md`, `templates/status-update-template.md` |
 
 The PRDs and User Stories databases are deliberately **outside** Rosa's "Second Brain". Don't file PRD work into Second Brain tables. The only exception: when a PRD starts from a Second Brain Inbox row, tick that row's Filed box and set Filed to to the new PRD page once the PRD is saved.
 
