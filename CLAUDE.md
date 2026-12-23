@@ -16,6 +16,11 @@ This repo holds Claude Code skills and subagents that help Rosa (a Senior Digita
 
 Subagents (in `.claude/agents/`): `spec-from-notes`, `prd-writer`, `prd-reviewer`, `story-splitter`. The skills call them; Rosa can also call them by name.
 
+## Running the skills
+- **If a subagent type isn't found** (this happens when the repo is added to a session that's already running), start a general-purpose subagent instead. Tell it to read `.claude/agents/<name>.md` and follow it, then give it the same input. Don't do the agent's work in the main conversation: the reviewer must not have seen the draft being written.
+- **Asking Rosa:** AskUserQuestion takes 2 to 4 options per question. With more choices than that, or if the tool isn't available, show a numbered list in chat and let her reply with numbers.
+- **If Notion isn't connected, or Rosa doesn't want to save there,** finish the repo files, leave `notion_url` empty, and say which Notion steps were skipped.
+
 ## Where things live
 
 | What | Location |
@@ -30,12 +35,12 @@ The PRDs and User Stories databases are deliberately **outside** Rosa's "Second 
 
 ### PRDs database properties
 - `Name` (title): feature or product name
-- `Status`: Draft, In review, Approved, In build or Shipped. New PRDs start as Draft, or In review once the reviewer has run.
+- `Status`: Draft, In review, Approved, In build or Shipped. New PRDs start as Draft, or In review if the reviewer's verdict was "Ready for review".
 - `Product area` (select): add a new option if none fits
 - `Version` (text): `v0.1` for a first draft, then a minor bump for each revision and `v1.0` when Approved
 - `Owner` (people): leave empty unless Rosa names someone
 - `Last reviewed` (date): set whenever `prd-reviewer` runs
-- `Review result` (text): e.g. `7 pass / 2 weak / 1 missing`
+- `Review result` (text): the score and the version it was given to, e.g. `7 pass / 2 weak / 1 missing (v0.1)`
 - `Repo path` (text): e.g. `prds/2026-12-saved-searches/prd.md`
 
 ### User Stories database properties
@@ -45,7 +50,8 @@ The PRDs and User Stories databases are deliberately **outside** Rosa's "Second 
 1. Write the markdown to `prds/<yyyy-mm>-<slug>/prd.md`. It starts with YAML front matter: `title`, `status`, `version`, `notion_url`, `updated`.
 2. Create or update the Notion page in the PRDs database. The page body is the same markdown **without** the front matter and without the top-level `# Title`, since Notion shows the title as the page name.
 3. Put the Notion URL in the front matter and the repo path in the `Repo path` property, so each copy points to the other.
-4. Notion is the copy stakeholders read. If the two copies differ, ask Rosa which one wins. Never silently overwrite either one.
+4. Status and version appear in three places: the front matter, the status line under the title, and the Notion properties. Change them together.
+5. Notion is the copy stakeholders read. If the two copies differ, ask Rosa which one wins. Never silently overwrite either one.
 
 ## Writing rules (all agents)
 - **Rosa's words are kept.** Tidy her phrasing, but don't change its meaning.
